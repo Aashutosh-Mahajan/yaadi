@@ -1,0 +1,28 @@
+[project]
+name = "yaadi"
+version = "0.1.0"
+description = "Offline voice-note to task list + .ics, powered by Gemma 4"
+requires-python = ">=3.10"
+dependencies = [
+  "torch>=2.6",
+  "transformers>=5.0",
+  "accelerate>=1.0",
+  "bitsandbytes>=0.45",
+  "numpy",
+  "pydantic>=2.6",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "python-multipart",
+  "imageio-ffmpeg",
+  "tzdata",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "icalendar", "edge-tts"]  # tests, .ics validation, synthetic test clips
+
+[project.scripts]
+yaadi = "yaadi.cli:main"
+yaadi-serve = "yaadi.server:main"
+
+[tool.setuptools]
+packages = ["yaadi"]

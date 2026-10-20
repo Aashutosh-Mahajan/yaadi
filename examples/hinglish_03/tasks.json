@@ -1,0 +1,39 @@
+{
+  "language_detected": "hinglish",
+  "transcript": "रिया के बर्थडे के लिए गिफ्ट खरीदना है अभी कोई डेट नहीं है और कल दोपहर 2 बजे कारण के साथ स्टैंडअप मीटिंग है",
+  "tasks": [
+    {
+      "title": "Buy gift for Riya",
+      "due": null,
+      "due_precision": "none",
+      "people": [
+        "Riya"
+      ],
+      "source_quote": "रिया के बर्थडे के लिए गिफ्ट खरीदना है अभी कोई डेट नहीं है",
+      "low_confidence": false,
+      "done": false
+    },
+    {
+      "title": "Standup meeting with Karan",
+      "due": "2026-10-21T14:00:00+05:30",
+      "due_precision": "datetime",
+      "people": [
+        "Karan"
+      ],
+      "source_quote": "कल दोपहर 2 बजे कारण के साथ स्टैंडअप मीटिंग है",
+      "low_confidence": false,
+      "done": false
+    }
+  ],
+  "reference_time": "2026-10-20T09:00:00+05:30",
+  "timings": {
+    "audio_s": 9.6,
+    "chunks": 1.0,
+    "model_load": 74.5,
+    "decode": 2.81,
+    "pass1_transcribe": 9.03,
+    "pass2_extract": 11.17,
+    "total": 23.01,
+    "peak_vram_gb": 4.65
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "language": "hindi",
+  "ref": "2026-10-20T09:00:00+05:30",
+  "synthetic": true,
+  "voice": "hi-IN-SwaraNeural",
+  "spoken_text": "परसों दोपहर तीन बजे अमन के साथ मीटिंग है, और रविवार को दादी को फोन करना है",
+  "tasks": [
+    {
+      "title": "Meeting with Aman",
+      "due": "2026-10-22T15:00:00+05:30",
+      "due_precision": "datetime",
+      "people": [
+        "Aman"
+      ]
+    },
+    {
+      "title": "Call grandmother",
+      "due": "2026-10-25T00:00:00+05:30",
+      "due_precision": "date",
+      "people": []
+    }
+  ]
+}

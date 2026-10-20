@@ -1,0 +1,21 @@
+{
+  "language": "hinglish",
+  "ref": "2026-10-20T09:00:00+05:30",
+  "synthetic": true,
+  "voice": "en-IN-PrabhatNeural",
+  "spoken_text": "parso subah 9 baje dentist ka appointment hai, aur Saturday ko mummy ko phone karna hai",
+  "tasks": [
+    {
+      "title": "Dentist appointment",
+      "due": "2026-10-22T09:00:00+05:30",
+      "due_precision": "datetime",
+      "people": []
+    },
+    {
+      "title": "Call mom",
+      "due": "2026-10-24T00:00:00+05:30",
+      "due_precision": "date",
+      "people": []
+    }
+  ]
+}

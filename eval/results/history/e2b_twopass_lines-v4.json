@@ -1,0 +1,847 @@
+{
+  "tag": "lines-v4",
+  "model": "e2b",
+  "quant": "4bit",
+  "mode": "twopass",
+  "rows": [
+    {
+      "tp": 1,
+      "pred": 1,
+      "truth": 2,
+      "dated": 0,
+      "date_correct": 0,
+      "truth_dated": 1,
+      "name": "english_01.ogg",
+      "language": "english",
+      "seconds": 10.13,
+      "error": null,
+      "transcript": "Remind me to renew the library card sometime and on Monday at 3pm there is the viva with Professor Ram.",
+      "pred_tasks": [
+        {
+          "title": "Renew the library card",
+          "due": "2026-10-26T15:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Professor Ram"
+          ],
+          "source_quote": "on Monday at 3pm there is the viva with Professor Ram",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Renew library card",
+          "due": null,
+          "due_precision": "none",
+          "people": []
+        },
+        {
+          "title": "Viva with Professor Rao",
+          "due": "2026-10-26T15:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Professor Rao"
+          ]
+        }
+      ],
+      "timings": {
+        "audio_s": 8.5,
+        "chunks": 1.0,
+        "decode": 0.23,
+        "pass1_transcribe": 5.82,
+        "pass2_extract": 4.08,
+        "total": 10.13,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "english_02.ogg",
+      "language": "english",
+      "seconds": 8.3,
+      "error": null,
+      "transcript": "Tomorrow at 4 PM book the train tickets and submit the physics lab report by Thursday",
+      "pred_tasks": [
+        {
+          "title": "Book the train tickets",
+          "due": "2026-10-21T16:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [],
+          "source_quote": "Tomorrow at 4 PM book the train tickets",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Submit the physics lab report",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "submit the physics lab report by Thursday",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Book train tickets",
+          "due": "2026-10-21T16:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Submit physics lab report",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 6.8,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 2.65,
+        "pass2_extract": 5.57,
+        "total": 8.3,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "english_03.ogg",
+      "language": "english",
+      "seconds": 9.72,
+      "error": null,
+      "transcript": "Call the bank on Friday morning at 11 and send the invoice to Mira tonight at 9",
+      "pred_tasks": [
+        {
+          "title": "Call the bank",
+          "due": "2026-10-23T11:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Mira"
+          ],
+          "source_quote": "Call the bank on Friday morning at 11",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Send the invoice",
+          "due": "2026-10-20T21:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Mira"
+          ],
+          "source_quote": "send the invoice to Mira tonight at 9",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Call the bank",
+          "due": "2026-10-23T11:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Send invoice to Meera",
+          "due": "2026-10-20T21:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Meera"
+          ]
+        }
+      ],
+      "timings": {
+        "audio_s": 7.3,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.09,
+        "pass2_extract": 6.56,
+        "total": 9.72,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hindi_01.ogg",
+      "language": "hindi",
+      "seconds": 9.76,
+      "error": null,
+      "transcript": "kal subah 7 baje gym jana hai aur shukrawar tak project report jama karni hai",
+      "pred_tasks": [
+        {
+          "title": "Go to gym",
+          "due": "2026-10-21T07:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [],
+          "source_quote": "kal subah 7 baje gym jana hai",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Submit project report",
+          "due": "2026-10-23T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "shukrawar tak project report jama karni hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Go to the gym",
+          "due": "2026-10-21T07:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Submit project report",
+          "due": "2026-10-23T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 6.8,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.64,
+        "pass2_extract": 6.05,
+        "total": 9.76,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hindi_02.ogg",
+      "language": "hindi",
+      "seconds": 9.25,
+      "error": null,
+      "transcript": "Parso dopahar 3 baje Aman ke saath meeting hai aur Ravivar ko dadi ko phone karna hai",
+      "pred_tasks": [
+        {
+          "title": "Send meeting with Aman",
+          "due": "2026-10-22T15:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Aman"
+          ],
+          "source_quote": "Parso dopahar 3 baje Aman ke saath meeting hai",
+          "low_confidence": true,
+          "done": false
+        },
+        {
+          "title": "Call grandmother",
+          "due": "2026-10-25T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [
+            "dadi"
+          ],
+          "source_quote": "Ravivar ko dadi ko phone karna hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Meeting with Aman",
+          "due": "2026-10-22T15:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Aman"
+          ]
+        },
+        {
+          "title": "Call grandmother",
+          "due": "2026-10-25T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 7.1,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.42,
+        "pass2_extract": 5.76,
+        "total": 9.25,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hindi_03.ogg",
+      "language": "hindi",
+      "seconds": 8.68,
+      "error": null,
+      "transcript": "Aaj shaam 5 baje sabzi leni hai aur somvar tak kiraya dena hai",
+      "pred_tasks": [
+        {
+          "title": "Buy vegetables",
+          "due": "2026-10-20T17:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [],
+          "source_quote": "Aaj shaam 5 baje sabzi leni hai",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Pay rent",
+          "due": "2026-10-26T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "somvar tak kiraya dena hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Buy vegetables",
+          "due": "2026-10-20T17:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Pay rent",
+          "due": "2026-10-26T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 6.0,
+        "chunks": 1.0,
+        "decode": 0.06,
+        "pass1_transcribe": 3.07,
+        "pass2_extract": 5.55,
+        "total": 8.68,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hinglish_01.ogg",
+      "language": "hinglish",
+      "seconds": 9.55,
+      "error": null,
+      "transcript": "Kal subah 8 baje Neha ko notes bhej dena aur parso tak chemistry records submit karna hai",
+      "pred_tasks": [
+        {
+          "title": "Send notes to Neha",
+          "due": "2026-10-21T08:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Neha"
+          ],
+          "source_quote": "Kal subah 8 baje Neha ko notes bhej dena",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Submit chemistry records",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "parso tak chemistry records submit karna hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Send notes to Neha",
+          "due": "2026-10-21T08:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Neha"
+          ]
+        },
+        {
+          "title": "Submit chemistry record",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 7.2,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.74,
+        "pass2_extract": 5.74,
+        "total": 9.55,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hinglish_02.ogg",
+      "language": "hinglish",
+      "seconds": 8.27,
+      "error": null,
+      "transcript": "Aaj shaam 6 baje gym jana hai aur Friday tak electricity bill bhar dena",
+      "pred_tasks": [
+        {
+          "title": "Go to gym",
+          "due": "2026-10-20T18:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [],
+          "source_quote": "Aaj shaam 6 baje gym jana hai",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Pay electricity bill",
+          "due": "2026-10-23T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "Friday tak electricity bill bhar dena",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Go to the gym",
+          "due": "2026-10-20T18:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Pay electricity bill",
+          "due": "2026-10-23T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 6.1,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 2.72,
+        "pass2_extract": 5.48,
+        "total": 8.27,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 1,
+      "date_correct": 1,
+      "truth_dated": 1,
+      "name": "hinglish_03.ogg",
+      "language": "hinglish",
+      "seconds": 11.53,
+      "error": null,
+      "transcript": "Riya ke birthday ke liye gift kharidna hai abhi koi date nahi hai aur kal dopahar 2 baje Karan ke saath standup meeting hai",
+      "pred_tasks": [
+        {
+          "title": "Buy a gift for Riya",
+          "due": null,
+          "due_precision": "none",
+          "people": [
+            "Riya"
+          ],
+          "source_quote": "Riya ke birthday ke liye gift kharidna hai abhi koi date nahi hai",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Have a standup meeting with Karan",
+          "due": "2026-10-21T14:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Karan"
+          ],
+          "source_quote": "kal dopahar 2 baje Karan ke saath standup meeting hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Buy birthday gift for Riya",
+          "due": null,
+          "due_precision": "none",
+          "people": [
+            "Riya"
+          ]
+        },
+        {
+          "title": "Standup meeting with Karan",
+          "due": "2026-10-21T14:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Karan"
+          ]
+        }
+      ],
+      "timings": {
+        "audio_s": 9.6,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 4.93,
+        "pass2_extract": 6.52,
+        "total": 11.53,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hinglish_04.ogg",
+      "language": "hinglish",
+      "seconds": 8.95,
+      "error": null,
+      "transcript": "Parso subah 9 baje dentist ka appointment hai aur Saturday ko mummy ko phone karna hai",
+      "pred_tasks": [
+        {
+          "title": "Make dentist appointment",
+          "due": "2026-10-22T09:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "dentist"
+          ],
+          "source_quote": "Parso subah 9 baje dentist ka appointment hai",
+          "low_confidence": true,
+          "done": false
+        },
+        {
+          "title": "Call mummy",
+          "due": "2026-10-24T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [
+            "mummy"
+          ],
+          "source_quote": "Saturday ko mummy ko phone karna hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Dentist appointment",
+          "due": "2026-10-22T09:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Call mom",
+          "due": "2026-10-24T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 6.9,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.31,
+        "pass2_extract": 5.58,
+        "total": 8.95,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "hinglish_05.ogg",
+      "language": "hinglish",
+      "seconds": 9.25,
+      "error": null,
+      "transcript": "Next Monday tak DBMS assignment submit karna hai aur kal raat 8 baje Aman ko resume bhejna hai",
+      "pred_tasks": [
+        {
+          "title": "Submit DBMS assignment",
+          "due": "2026-10-26T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [
+            "Aman"
+          ],
+          "source_quote": "Next Monday tak DBMS assignment submit karna hai",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Send resume to Aman",
+          "due": "2026-10-21T20:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Aman"
+          ],
+          "source_quote": "kal raat 8 baje Aman ko resume bhejna hai",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Submit DBMS assignment",
+          "due": "2026-10-26T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        },
+        {
+          "title": "Send resume to Aman",
+          "due": "2026-10-21T20:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Aman"
+          ]
+        }
+      ],
+      "timings": {
+        "audio_s": 7.9,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.28,
+        "pass2_extract": 5.91,
+        "total": 9.25,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 2,
+      "pred": 2,
+      "truth": 2,
+      "dated": 2,
+      "date_correct": 2,
+      "truth_dated": 2,
+      "name": "marathi_01.ogg",
+      "language": "marathi",
+      "seconds": 8.3,
+      "error": null,
+      "transcript": "उदया सकाळी 10 वाजता बाबांना फोन कर आणि गुरुवार पर्यंत भी भर",
+      "pred_tasks": [
+        {
+          "title": "Call Dad",
+          "due": "2026-10-21T10:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "बाबा"
+          ],
+          "source_quote": "उदया सकाळी 10 वाजता बाबांना फोन कर",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Pay bill",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [],
+          "source_quote": "गुरुवार पर्यंत भी भर",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Call Dad",
+          "due": "2026-10-21T10:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Pay fees",
+          "due": "2026-10-22T00:00:00+05:30",
+          "due_precision": "date",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 5.9,
+        "chunks": 1.0,
+        "decode": 0.06,
+        "pass1_transcribe": 2.78,
+        "pass2_extract": 5.46,
+        "total": 8.3,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 1,
+      "pred": 1,
+      "truth": 1,
+      "dated": 1,
+      "date_correct": 1,
+      "truth_dated": 1,
+      "name": "marathi_02.ogg",
+      "language": "marathi",
+      "seconds": 8.09,
+      "error": null,
+      "transcript": "Parva sandhya kaali 6 bajta mitran sobat cricket khelayche ahe",
+      "pred_tasks": [
+        {
+          "title": "Play cricket with friends",
+          "due": "2026-10-22T18:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "mitran"
+          ],
+          "source_quote": "Parva sandhya kaali 6 bajta mitran sobat cricket khelayche ahe",
+          "low_confidence": true,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Play cricket with friends",
+          "due": "2026-10-22T18:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        }
+      ],
+      "timings": {
+        "audio_s": 5.4,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 3.1,
+        "pass2_extract": 4.92,
+        "total": 8.09,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 1,
+      "pred": 2,
+      "truth": 2,
+      "dated": 1,
+      "date_correct": 1,
+      "truth_dated": 2,
+      "name": "marathi_03.ogg",
+      "language": "marathi",
+      "seconds": 13.08,
+      "error": null,
+      "transcript": "Ravibari sakai 9 bajta aji la bhetayla jaayche ahe ani udya project cha report Rohan la pathvaycha ahe",
+      "pred_tasks": [
+        {
+          "title": "Meet Ravibari",
+          "due": "2026-10-21T09:00:00+05:30",
+          "due_precision": "datetime",
+          "people": [
+            "Ravibari"
+          ],
+          "source_quote": "Ravibari sakai 9 bajta aji la bhetayla jaayche ahe",
+          "low_confidence": false,
+          "done": false
+        },
+        {
+          "title": "Send project report",
+          "due": "2026-10-21T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [
+            "Rohan"
+          ],
+          "source_quote": "udya project cha report Rohan la pathvaycha ahe",
+          "low_confidence": false,
+          "done": false
+        }
+      ],
+      "truth_tasks": [
+        {
+          "title": "Visit grandmother",
+          "due": "2026-10-25T09:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Send project report to Rohan",
+          "due": "2026-10-21T00:00:00+05:30",
+          "due_precision": "date",
+          "people": [
+            "Rohan"
+          ]
+        }
+      ],
+      "timings": {
+        "audio_s": 8.7,
+        "chunks": 1.0,
+        "decode": 0.07,
+        "pass1_transcribe": 5.06,
+        "pass2_extract": 7.94,
+        "total": 13.08,
+        "peak_vram_gb": 2.96
+      }
+    },
+    {
+      "tp": 0,
+      "pred": 0,
+      "truth": 2,
+      "dated": 0,
+      "date_correct": 0,
+      "truth_dated": 1,
+      "name": "marathi_04.ogg",
+      "language": "marathi",
+      "seconds": 11.75,
+      "error": "model returned an invalid task list twice: expected 5 fields (title | day | time | people | cue), got 4 in: 'Return book to library | 0 | - | - | ?'",
+      "transcript": "",
+      "pred_tasks": [],
+      "truth_tasks": [
+        {
+          "title": "Take medicine",
+          "due": "2026-10-20T20:00:00+05:30",
+          "due_precision": "datetime",
+          "people": []
+        },
+        {
+          "title": "Return book to the library",
+          "due": null,
+          "due_precision": "none",
+          "people": []
+        }
+      ],
+      "timings": {}
+    }
+  ],
+  "peak_vram_gb": 2.99,
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}

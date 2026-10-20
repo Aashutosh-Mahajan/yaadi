@@ -1,0 +1,68 @@
+{
+  "language": "hinglish",
+  "ref": "2026-10-20T09:00:00+05:30",
+  "synthetic": true,
+  "spoken_text": "Okay, list for this week. Tomorrow at 9 am call the dentist to confirm the appointment. On Thursday, submit the economics assignment, and email Professor Mehta about the project extension. Friday evening at 7, dinner with Kavya at the new Italian place. And sometime this weekend, remember to renew the gym membership. Shanivar subah 10 baje Aman ke saath cricket khelna hai. Ravivar tak physics ka lab record submit karna hai. Aur kal raat 8 baje mummy ko phone karna hai. Next Monday subah 11 baje placement cell mein resume jama karna hai.",
+  "tasks": [
+    {
+      "title": "Call the dentist to confirm the appointment",
+      "due": "2026-10-21T09:00:00+05:30",
+      "due_precision": "datetime",
+      "people": []
+    },
+    {
+      "title": "Submit the economics assignment",
+      "due": "2026-10-22T00:00:00+05:30",
+      "due_precision": "date",
+      "people": []
+    },
+    {
+      "title": "Email Professor Mehta about the project extension",
+      "due": "2026-10-22T00:00:00+05:30",
+      "due_precision": "date",
+      "people": [
+        "Professor Mehta"
+      ]
+    },
+    {
+      "title": "Dinner with Kavya",
+      "due": "2026-10-23T19:00:00+05:30",
+      "due_precision": "datetime",
+      "people": [
+        "Kavya"
+      ]
+    },
+    {
+      "title": "Renew the gym membership",
+      "due": null,
+      "due_precision": "none",
+      "people": []
+    },
+    {
+      "title": "Play cricket with Aman",
+      "due": "2026-10-24T10:00:00+05:30",
+      "due_precision": "datetime",
+      "people": [
+        "Aman"
+      ]
+    },
+    {
+      "title": "Submit physics lab record",
+      "due": "2026-10-25T00:00:00+05:30",
+      "due_precision": "date",
+      "people": []
+    },
+    {
+      "title": "Call mom",
+      "due": "2026-10-21T20:00:00+05:30",
+      "due_precision": "datetime",
+      "people": []
+    },
+    {
+      "title": "Submit resume at the placement cell",
+      "due": "2026-10-26T11:00:00+05:30",
+      "due_precision": "datetime",
+      "people": []
+    }
+  ]
+}

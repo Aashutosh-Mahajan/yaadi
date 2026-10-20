@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaadi</title>
+<style>
+  :root {
+    --bg: #faf7f2; --surface: #ffffff; --ink: #1d1a16; --muted: #6f675d; --line: #e6dfd3;
+    --accent: #c2410c; --accent-ink: #ffffff; --ok: #166534; --warn: #a16207; --warn-bg: #fef3c7;
+    --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17140f; --surface: #211d17; --ink: #f3ede2; --muted: #a39a8b; --line: #3a342a;
+            --accent: #f97316; --accent-ink: #1a0e03; --ok: #4ade80; --warn: #fbbf24; --warn-bg: #3a2c08; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 "Segoe UI", system-ui, -apple-system, "Noto Sans Devanagari", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+  header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+  h1 small { font-size: 1rem; color: var(--muted); font-weight: 400; margin-left: 8px; }
+  .status { margin-left: auto; font-size: 0.8125rem; color: var(--muted); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--warn); margin-right: 6px; }
+  .dot.ready { background: var(--ok); }
+  .tag { color: var(--muted); margin: 6px 0 24px; }
+  .drop { background: var(--surface); border: 1.5px dashed var(--line); border-radius: var(--radius);
+          padding: 28px 20px; text-align: center; transition: border-color .15s, background .15s; }
+  .drop.over { border-color: var(--accent); }
+  .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+  button, .btn { font: inherit; cursor: pointer; border-radius: 8px; padding: 9px 16px; border: 1px solid var(--line);
+                 background: var(--surface); color: var(--ink); }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.rec.on { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .muted { color: var(--muted); font-size: 0.875rem; }
+  select { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  section { margin-top: 28px; }
+  h2 { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 10px; }
+  .transcript { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; white-space: pre-wrap; }
+  .task { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; background: var(--surface); border: 1px solid var(--line);
+          border-radius: var(--radius); padding: 12px 14px; margin-bottom: 10px; }
+  .task.off { opacity: .5; }
+  .task input[type=checkbox] { width: 20px; height: 20px; margin-top: 4px; accent-color: var(--accent); }
+  .task .title { width: 100%; font: inherit; font-weight: 600; border: 0; border-bottom: 1px solid transparent; background: transparent; color: var(--ink); padding: 2px 0; }
+  .task .title:hover, .task .title:focus { border-bottom-color: var(--line); }
+  .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; grid-column: 2; }
+  .meta input[type=datetime-local], .meta input[type=date] { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  .chip { font-size: 0.75rem; padding: 2px 8px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+  .chip.warn { background: var(--warn-bg); color: var(--warn); border-color: transparent; }
+  .quote { grid-column: 2; font-size: 0.875rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .err { color: #b91c1c; background: color-mix(in srgb, #b91c1c 10%, var(--surface)); border-radius: var(--radius); padding: 12px 14px; }
+  .spin { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%;
+          animation: s .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  [hidden] { display: none !important; }
+  footer { margin-top: 40px; font-size: 0.8125rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Yaadi<small>यादी</small></h1>
+    <span class="status" id="status"><span class="dot"></span>starting model…</span>
+  </header>
+  <p class="tag">Speak a Hinglish, Hindi, Marathi or English note. Get a task list and a calendar file. Runs on this laptop; nothing is uploaded.</p>
+
+  <div class="drop" id="drop">
+    <div>Drop a voice note here (<code>.opus .ogg .m4a .mp3 .wav</code>) or record one</div>
+    <div class="row">
+      <label class="btn">Choose file<input type="file" id="file" accept="audio/*,.opus,.ogg,.m4a" hidden></label>
+      <button class="rec" id="rec" type="button">● Record</button>
+      <select id="lang" aria-label="Speech language hint">
+        <option value="">Language: auto</option>
+        <option>Hindi</option><option>Marathi</option><option>English</option>
+      </select>
+    </div>
+    <div class="muted" id="picked" style="margin-top:10px"></div>
+    <audio id="player" controls hidden style="margin-top:8px;max-width:100%"></audio>
+    <div class="row"><button class="primary" id="go" type="button" disabled>Make my tasks</button></div>
+  </div>
+
+  <div id="busy" hidden style="margin-top:20px"><span class="spin"></span><span id="stage">working…</span></div>
+  <div id="error" class="err" hidden style="margin-top:20px"></div>
+
+  <div id="out" hidden>
+    <section><h2>What I heard <span id="lang-chip" class="chip"></span></h2><div class="transcript" id="transcript"></div></section>
+    <section>
+      <h2>Tasks <span class="muted" id="count"></span></h2>
+      <div id="tasks"></div>
+      <div class="actions">
+        <button class="primary" id="ics" type="button">Download .ics</button>
+        <button id="json" type="button">tasks.json</button>
+        <button id="md" type="button">tasks.md</button>
+        <span class="muted" id="timing"></span>
+      </div>
+    </section>
+  </div>
+  <footer>Untick a task to leave it out of the export. Tasks marked “check date” were ambiguous (for example “kal”). Model: <span id="model"></span>.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let blob = null, tasks = [], recorder = null, chunks = [];
+
+async function health() {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    $('model').textContent = h.model.split('/').pop() + ' (' + h.quant + ')';
+    $('status').innerHTML = '<span class="dot ' + (h.ready ? 'ready' : '') + '"></span>' +
+      (h.error ? 'model failed to load' : h.ready ? 'model ready · offline' : 'loading model…');
+    if (h.error) show('error', h.error);
+    if (!h.ready && !h.error) setTimeout(health, 2000);
+  } catch { setTimeout(health, 3000); }
+}
+health();
+
+function show(id, msg) { const e = $(id); e.hidden = !msg; if (msg) e.textContent = msg; }
+let playerUrl = null;
+function pick(b, name) {
+  blob = b; $('picked').textContent = name; $('go').disabled = false;
+  if (playerUrl) URL.revokeObjectURL(playerUrl);
+  playerUrl = URL.createObjectURL(b); $('player').src = playerUrl; $('player').hidden = false;  // listen back while you review
+}
+
+$('file').onchange = e => e.target.files[0] && pick(e.target.files[0], e.target.files[0].name);
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over');
+  const f = e.dataTransfer.files[0]; if (f) pick(f, f.name); };
+
+$('rec').onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream); chunks = [];
+    recorder.ondataavailable = e => chunks.push(e.data);
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const b = new Blob(chunks, { type: recorder.mimeType });
+      recorder = null; $('rec').classList.remove('on'); $('rec').textContent = '● Record';
+      pick(new File([b], 'recording.webm', { type: b.type }), 'recording.webm');
+    };
+    recorder.start(); $('rec').classList.add('on'); $('rec').textContent = '■ Stop';
+  } catch (err) { show('error', 'Microphone unavailable: ' + err.message); }
+};
+
+$('go').onclick = async () => {
+  show('error', ''); $('out').hidden = true; $('go').disabled = true; $('busy').hidden = false;
+  const fd = new FormData(); fd.append('file', blob, blob.name || 'note.webm'); fd.append('lang', $('lang').value);
+  try {
+    const { id } = await (await fetch('/api/jobs', { method: 'POST', body: fd })).json();
+    for (;;) {
+      const j = await (await fetch('/api/jobs/' + id)).json();
+      $('stage').textContent = j.stage || 'working…';
+      if (j.status === 'done') { render(j.result); break; }
+      if (j.status === 'error') throw new Error(j.error);
+      await new Promise(r => setTimeout(r, 700));
+    }
+  } catch (err) { show('error', err.message); }
+  $('busy').hidden = true; $('go').disabled = false;
+};
+
+const toLocal = iso => iso ? iso.slice(0, 16) : '';
+function render(r) {
+  tasks = r.tasks.map(t => ({ ...t, done: true }));  // `done` here means "include in export"
+  $('transcript').textContent = r.transcript || '(nothing heard)';
+  $('lang-chip').textContent = r.language_detected;
+  const tm = r.timings; $('timing').textContent = tm.audio_s + 's audio → ' + tm.total + 's';
+  draw(); $('out').hidden = false;
+}
+
+function draw() {
+  const box = $('tasks'); box.innerHTML = '';
+  $('count').textContent = tasks.length ? '(' + tasks.filter(t => t.done).length + ' of ' + tasks.length + ' selected)' : '';
+  if (!tasks.length) box.innerHTML = '<div class="muted">No tasks found in this note.</div>';
+  tasks.forEach((t, i) => {
+    const el = document.createElement('div'); el.className = 'task' + (t.done ? '' : ' off');
+    const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: t.done });
+    cb.setAttribute('aria-label', 'Include task'); cb.onchange = () => { t.done = cb.checked; draw(); };
+    const title = Object.assign(document.createElement('input'), { className: 'title', value: t.title });
+    title.setAttribute('aria-label', 'Task title'); title.oninput = () => t.title = title.value;
+    el.append(cb, title);
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const kind = t.due_precision === 'date' ? 'date' : 'datetime-local';
+    if (t.due_precision !== 'none') {
+      const d = Object.assign(document.createElement('input'), { type: kind });
+      d.value = kind === 'date' ? (t.due || '').slice(0, 10) : toLocal(t.due);
+      d.setAttribute('aria-label', 'Due');
+      d.onchange = () => { t.due = d.value ? (kind === 'date' ? d.value + 'T00:00:00+05:30' : d.value + ':00+05:30') : null;
+                           if (!t.due) t.due_precision = 'none'; t.low_confidence = false; draw(); };
+      meta.append(d);
+    } else meta.append(Object.assign(document.createElement('span'), { className: 'chip', textContent: 'no date' }));
+    t.people.forEach(p => meta.append(Object.assign(document.createElement('span'), { className: 'chip', textContent: p })));
+    if (t.low_confidence) meta.append(Object.assign(document.createElement('span'), { className: 'chip warn', textContent: 'check date' }));
+    el.append(meta);
+    if (t.source_quote) el.append(Object.assign(document.createElement('div'), { className: 'quote', textContent: t.source_quote }));
+    box.append(el);
+  });
+}
+
+async function download(kind, name) {
+  const body = JSON.stringify({ tasks: tasks.filter(t => t.done) });
+  const res = await fetch('/api/export/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+  const url = URL.createObjectURL(await res.blob());
+  Object.assign(document.createElement('a'), { href: url, download: name }).click();
+  URL.revokeObjectURL(url);
+}
+$('ics').onclick = () => download('ics', 'yaadi.ics');
+$('json').onclick = () => download('json', 'tasks.json');
+$('md').onclick = () => download('md', 'tasks.md');
+</script>
+</body>
+</html>

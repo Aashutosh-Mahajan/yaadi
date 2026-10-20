@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Yaadi//Voice note to tasks//EN
+CALSCALE:GREGORIAN
+BEGIN:VTODO
+UID:10ffa6a0-c4b1-4ae8-a0c4-e31b51e01dfd@yaadi.local
+DTSTAMP:20261020T131203Z
+SUMMARY:Buy gift for Riya
+DESCRIPTION:With: Riya\nSaid: रिया के बर्थडे क
+ े लिए गिफ्ट खरीदना है अभी को
+ ई डेट नहीं है
+END:VTODO
+BEGIN:VEVENT
+UID:224d1b79-d07f-44a2-be25-682de16dbb17@yaadi.local
+DTSTAMP:20261020T131203Z
+SUMMARY:Standup meeting with Karan
+DTSTART:20261021T083000Z
+DTEND:20261021T090000Z
+DESCRIPTION:With: Karan\nSaid: कल दोपहर 2 बजे का
+ रण के साथ स्टैंडअप मीटिंग ह
+ ै
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Standup meeting with Karan
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
