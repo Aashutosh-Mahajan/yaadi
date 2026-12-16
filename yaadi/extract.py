@@ -72,7 +72,7 @@ class CompactOut(BaseModel):
                 raise ValueError(f"each task must be [title, day, time, people, cue(, true)], got {r!r}")
             if r[1] is not None and not isinstance(r[1], int):
                 raise ValueError(f"day must be an integer or null, got {r[1]!r}")
-            if r[2] is not None and not re.fullmatch(r"\d{1,2}:\d{2}", str(r[2])):
+            if r[2] is not None and not re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d", str(r[2])):
                 raise ValueError(f"time must be HH:MM or null, got {r[2]!r}")
             if not isinstance(r[3], list):
                 raise ValueError(f"people must be a list, got {r[3]!r}")
@@ -173,12 +173,12 @@ def expand(out: CompactOut, ref: datetime, transcript: str = "") -> Extraction:
             d = ref.date() + timedelta(days=int(day))
             if clock:
                 h, m = (int(x) for x in str(clock).split(":"))
-                due, prec = datetime.combine(d, time(min(h, 23), min(m, 59)), tzinfo=dates.TZ), "datetime"
+                due, prec = datetime.combine(d, time(h, m), tzinfo=dates.TZ), "datetime"
             else:
                 due, prec = datetime.combine(d, time(0, 0), tzinfo=dates.TZ), "date"
         elif clock:  # a time with no day: assume today and ask the user to check
             h, m = (int(x) for x in str(clock).split(":"))
-            due, prec, unsure = datetime.combine(ref.date(), time(min(h, 23), min(m, 59)), tzinfo=dates.TZ), "datetime", True
+            due, prec, unsure = datetime.combine(ref.date(), time(h, m), tzinfo=dates.TZ), "datetime", True
         quote = clause_for(transcript, cue, title, people) if transcript else cue
         tasks.append(Task(title=title, due=due.isoformat() if due else None, due_precision=prec,
                           people=people, source_quote=quote, cue=cue, low_confidence=unsure))
