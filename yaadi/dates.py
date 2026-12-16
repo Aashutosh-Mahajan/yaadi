@@ -47,9 +47,10 @@ def weekday_in(quote: str) -> int | None:
 
 def calendar_table(ref: datetime, days: int = 15) -> str:
     """Day-by-day lookup for the prompt; language models are unreliable at weekday arithmetic."""
+    today = as_ist(ref).date()
     rows = []
     for k in range(days):
-        d = ref.date() + timedelta(days=k)
+        d = today + timedelta(days=k)
         tag = " (today)" if k == 0 else " (tomorrow)" if k == 1 else " (day after tomorrow)" if k == 2 else ""
         rows.append(f"day {k}: {d.strftime('%A')} {d.isoformat()}{tag}")
     return "\n".join(rows)
@@ -59,11 +60,15 @@ def now_ist() -> datetime:
     return datetime.now(TZ).replace(microsecond=0)
 
 
+def as_ist(value: datetime) -> datetime:
+    """Naive references are local wall times. Convert offset-aware instants before taking the date."""
+    return value.astimezone(TZ) if value.tzinfo else value.replace(tzinfo=TZ)
+
+
 def parse_ref(s: str | None) -> datetime:
     if not s:
         return now_ist()
-    d = datetime.fromisoformat(s)
-    return d if d.tzinfo else d.replace(tzinfo=TZ)
+    return as_ist(datetime.fromisoformat(s))
 
 
 def parse_due(s: str | None) -> datetime | None:
@@ -111,7 +116,7 @@ def resolve_task(t: Task, ref: datetime) -> Task:
         return t
 
     due = due.astimezone(TZ)
-    ref_date = ref.date()
+    ref_date = as_ist(ref).date()
 
     off = _fixed_offset(quote)
     if off is not None:
