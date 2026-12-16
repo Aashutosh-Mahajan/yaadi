@@ -17,6 +17,19 @@ def task(**kw):
     return Task(**base)
 
 
+def test_prompt_uses_ist_for_reference_and_calendar():
+    ref = datetime.fromisoformat("2026-10-20T20:00:00+00:00")
+    prompt = extract.build_messages("Call Mom", ref)[0]["content"]
+    assert "2026-10-21T01:30:00+05:30 (Wednesday)" in prompt
+    assert "day 0: Wednesday 2026-10-21 (today)" in prompt
+
+
+def test_day_offset_can_cross_back_into_previous_year():
+    ref = datetime.fromisoformat("2027-01-01T01:00:00+09:00")
+    ext = extract.finish("english\nCall Mom | 0 | 22:00 | - | -", ref)
+    assert ext.tasks[0].due == "2026-12-31T22:00:00+05:30"
+
+
 def test_tomorrow_overrides_wrong_model_date():
     t = dates.resolve_task(task(due="2026-10-25T10:00:00+05:30", due_precision="datetime",
                                 source_quote="kal subah 10 baje" + " tomorrow"), REF)

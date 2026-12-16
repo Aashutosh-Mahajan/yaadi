@@ -80,6 +80,7 @@ class CompactOut(BaseModel):
 
 
 def build_messages(transcript: str, ref: datetime, error: str | None = None, prev: str | None = None):
+    ref = dates.as_ist(ref)
     system = SYSTEM.format(ref=ref.isoformat(), weekday=ref.strftime("%A"), calendar=dates.calendar_table(ref))
     msgs = [{"role": "system", "content": system},
             {"role": "user", "content": f"Transcript: {transcript}"}]
@@ -164,6 +165,7 @@ def clause_for(transcript: str, cue: str, title: str, people: list[str]) -> str:
 
 def expand(out: CompactOut, ref: datetime, transcript: str = "") -> Extraction:
     """Compact model output -> full schema (ISO dates, precision, source quotes)."""
+    ref = dates.as_ist(ref)
     tasks = []
     for r in out.tasks:
         title, day, clock, people, cue = r[0].strip(), r[1], r[2], [str(p) for p in r[3]], str(r[4] or "")
