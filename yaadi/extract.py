@@ -85,7 +85,8 @@ def build_messages(transcript: str, ref: datetime, error: str | None = None, pre
             {"role": "user", "content": f"Transcript: {transcript}"}]
     if error:
         msgs += [{"role": "assistant", "content": prev or ""},
-                 {"role": "user", "content": f"That was invalid: {error}\nReturn ONLY the corrected JSON object."}]
+                 {"role": "user", "content": f"That was invalid: {error}\nReturn only the language line followed "
+                                            "by the corrected pipe-separated task lines."}]
     return msgs
 
 
