@@ -153,10 +153,12 @@ def clause_for(transcript: str, cue: str, title: str, people: list[str]) -> str:
     clauses = [c.strip() for c in _SPLIT.split(transcript) if c and c.strip()]
     if not clauses:
         return cue or ""
-    if cue:
-        for c in clauses:
-            if cue in c:
-                return _window(c, cue)
+    matches = [c for c in clauses if cue and cue in c]
+    if matches:
+        # Several tasks may share a cue like "tomorrow". Break ties using the task itself.
+        terms = set(re.findall(r"\w+", " ".join([title, *people]).lower()))
+        best = max(matches, key=lambda c: len(terms & set(re.findall(r"\w+", c.lower()))))
+        return _window(best, cue)
     want = set(re.findall(r"\w+", " ".join([cue, title, *people]).lower()))
     best = max(clauses, key=lambda c: len(want & set(re.findall(r"\w+", c.lower()))))
     return best if want & set(re.findall(r"\w+", best.lower())) else (cue or "")
