@@ -172,7 +172,10 @@ def expand(out: CompactOut, ref: datetime, transcript: str = "") -> Extraction:
         unsure = len(r) == 6 and bool(r[5])
         due, prec = None, "none"
         if day is not None:
-            d = ref.date() + timedelta(days=int(day))
+            try:
+                d = ref.date() + timedelta(days=day)
+            except OverflowError as exc:
+                raise ValueError(f"day offset is outside the supported date range: {day}") from exc
             if clock:
                 h, m = (int(x) for x in str(clock).split(":"))
                 due, prec = datetime.combine(d, time(h, m), tzinfo=dates.TZ), "datetime"
